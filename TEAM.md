@@ -11,7 +11,9 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | Dương Thị Huyền | 2A202604077 | Cả 4 vai trò: Infra & Sweep, Data & Probe, Core Pipeline, Stress Test & QA | Toàn bộ code TODO, ảnh BYOD + gold, host endpoint, chạy probe/sweep/main/stress, viết report |
+| 1 | Dương Thị Huyền | 2A202604077 | Infra & Sweep Lead (+ Stress & QA: chạy stress, report mục 6) | Host Colab T4 + ngrok, chia sẻ endpoint; chạy probe, sweep, main, stress; report mục 3, 6 |
+| 2 | TODO (Nga) | TODO | Data & Probe Lead (+ Stress & QA: report mục 5) | TODO |
+| 3 | TODO (Phương) | TODO | Core Pipeline Lead (+ Stress & QA: DEFENDED_SYSTEM_PROMPT, mục 8, checklist) | TODO |
 
 Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
 
