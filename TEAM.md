@@ -27,10 +27,10 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 
 ## DuongThiHuyen-2A202604077
 
-- Vai trò:
-- Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+- Vai trò: Infra & Sweep Lead (+ Stress & QA: chạy stress, report mục 6).
+- Phần đã làm (file / commit): host `src/Colab_Host_Qwen3_VL_4B_T4.ipynb` trên Colab T4 + ngrok (token trong Colab Secrets), chia sẻ endpoint cho nhóm; là máy duy nhất ghi `raw_traces.jsonl` (25 trace, hash chain liền): `probe` (cbf239c), `sweep` → `token_sweep.csv` (b475b43), `main` + overlay (7c412b7), `stress` baseline/defended (4ccc4cc); viết report phần đầu, mục 3 và 6; gỡ notebook có output lộ endpoint/API key do Colab tự lưu lên GitHub (b6ed7c2).
+- Điều đã hiểu được: `visual_tokens` tăng gần tuyến tính theo `max_pixels` (≈ max_pixels/1024 vì patch 16 × merge 2), còn VRAM tăng ít vì trọng số 4-bit chiếm phần lớn; tăng độ phân giải không cứu được lỗi grounding — sweep 4 mức đều IoU < 0.5 vì model khoanh cả thùng trong khi gold khoanh vùng móp. Với injection, model baseline bị lật khi chữ tấn công đóng vai "bằng chứng" (`inj_pod`), và một lời gọi dò riêng trước lời gọi quyết định chặn được cả 3 ca nhưng tốn thêm ~3.3 s/ảnh và chưa đo từ chối oan trên ảnh sạch.
+- Khó khăn và cách xử lý: ảnh nguồn nhỏ (~250–750 px) làm 4 mức sweep cho cùng số token → phóng to Lanczos và gán nhãn lại trước khi gọi model; sweet spot = None → báo cáo trung thực, không sửa gold sau khi xem output; Colab tự commit notebook kèm output chứa API key → khôi phục notebook sạch và tắt runtime để key cũ vô hiệu; nhiều người cùng repo → chỉ một máy chạy model, commit và push trace ngay sau mỗi bước.
 
 ## HoangThiThanhNga-2A202604079
 
