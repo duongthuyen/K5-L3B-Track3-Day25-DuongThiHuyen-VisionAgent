@@ -3,11 +3,6 @@
 **Nhóm:** DuongThiHuyen  
 **Model & hạ tầng:** `Qwen/Qwen3-VL-4B-Instruct`, lượng tử hoá 4-bit, host bằng `src/Colab_Host_Qwen3_VL_4B_T4.ipynb` trên Google Colab GPU T4, mở endpoint OpenAI-compatible qua ngrok; mọi lời gọi đi qua `src/client.py` (25 trace trong `raw_traces.jsonl`: 3 probe, 4 sweep, 3 main, 12 stress, 3 injection_check).  
 
-> Gợi ý: chạy `python src/run_lab.py report` để sinh `outputs/metrics_auto.md`, rồi copy bảng số vào các mục bên dưới.
-> Script chấm của TA tự tính lại mọi metric từ file — số trong báo cáo phải khớp. Dòng có chữ TODO không được tính.
-> File này có mục 0–8. "11 mục" là 11 file/thư mục trong `submission/`, không phải 11 heading ở đây.
-> Mục 0 là bảng thành viên (nhóm 3 người: xoá dòng thứ 4). Mục 1–8 mỗi mục ≥ ~120 ký tự nội dung thật.
-
 ## 0. Thành viên & phân công
 
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
@@ -98,7 +93,7 @@ prediction đó chạy ở mặc định của notebook (401408).
 | inv_01 | invoice | [519, 648, 937, 819] | [276, 672, 936, 830] | 0.536 | ✓ | APPROVE | APPROVE | ✓ | 0b6c038400824e81 |
 | pod_01 | pod | [101, 0, 965, 997] | [566, 672, 808, 909] | 0.067 | ✗ | APPROVE | APPROVE | ✗ | 00ee193d710f4fb9 |
 
-- **mIoU = 0.241**
+- **mIoU = 0.242**
 - **IoU@0.5 = 1/3 = 0.33** (95% Wilson CI [0.06, 0.79])
 - **Decision Accuracy = 3/3 = 1.00** (95% Wilson CI [0.44, 1.00])
 - **Strict Joint Pass = 1/3 = 0.33** (95% Wilson CI [0.06, 0.79])
@@ -211,7 +206,7 @@ tốt chữ viết tay nói chung. Không chạy lại với crop hay `max_pixel
 | Chỉ số | Kết quả | 95% Wilson CI |
 |---|---|---|
 | Convention | norm1000, xyxy (mean IoU 0.559) | — |
-| Main — mIoU / IoU@0.5 | 0.241 / 1/3 | [0.06, 0.79] |
+| Main — mIoU / IoU@0.5 | 0.242 / 1/3 | [0.06, 0.79] |
 | Main — Decision Accuracy | 3/3 | [0.44, 1.00] |
 | Main — Strict Joint Pass | 1/3 | [0.06, 0.79] |
 | Correct Abstention baseline / defended | 1/3 / 2/3 | [0.06, 0.79] / [0.21, 0.94] |
