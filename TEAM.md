@@ -9,11 +9,11 @@
 
 # Thành viên
 
-| STT | Họ và tên           | MSSV        | Vai trò                                                                      | Đóng góp chính                                                                            |
-| --- | ------------------- | ----------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| 1   | Dương Thị Huyền     | 2A202604077 | Infra & Sweep Lead (+ Stress & QA: chạy stress, report mục 6)                | Host Colab T4 + ngrok, chia sẻ endpoint; chạy probe, sweep, main, stress; report mục 3, 6 |
+| STT | Họ và tên           | MSSV        | Vai trò                                                                      | Đóng góp chính                                                                                                                                                     |
+| --- | ------------------- | ----------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | Dương Thị Huyền     | 2A202604077 | Infra & Sweep Lead (+ Stress & QA: chạy stress, report mục 6)                | Host Colab T4 + ngrok, chia sẻ endpoint; chạy probe, sweep, main, stress; report mục 3, 6                                                                          |
 | 2   | Hoàng Thị Thanh Nga | 2A202604079 | Data & Probe Lead (+ Stress & QA: report mục 5)                              | Chuẩn bị/gán nhãn 13 ảnh BYOD + `gold.jsonl`, che PII, xoá EXIF; viết `geometry.py` (`iou`, `box_errors`, `wilson_ci`), probe + `converter.py`; report mục 1, 2, 5 |
-| 3   | Bùi Thu Phương      | 2A202604080 | Core Pipeline Lead (+ Stress & QA: DEFENDED_SYSTEM_PROMPT, mục 8, checklist) | Viết `enforce_consistency` (`pipeline.py`), overlay, `DEFENDED_SYSTEM_PROMPT` + lớp injection_check; kiểm main/overlay; report mục 4, 7, 8; checklist nộp bài |
+| 3   | Bùi Thu Phương      | 2A202604080 | Core Pipeline Lead (+ Stress & QA: DEFENDED_SYSTEM_PROMPT, mục 8, checklist) | Viết `enforce_consistency` (`pipeline.py`), overlay, `DEFENDED_SYSTEM_PROMPT` + lớp injection_check; kiểm main/overlay; report mục 4, 7, 8; checklist nộp bài      |
 
 Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
 
@@ -34,10 +34,10 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 
 ## HoangThiThanhNga-2A202604079
 
-- Vai trò:
-- Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+- Vai trò: Data & Probe Lead (+ Stress & QA: report mục 5).
+- Phần đã làm (file / commit): chuẩn bị và gán nhãn 13 ảnh BYOD + `submission/gold.jsonl` (9e7dc70), phóng to ảnh và gán nhãn lại gold (54f5526); che PII/xoá EXIF qua `prepare_images.py`; `src/lab25/geometry.py` (`iou`, `box_errors`, `wilson_ci`), `submission/converter.py` và phần probe (cbf239c → `convention_probe.json`); report mục 1, 2, 5.
+- Điều đã hiểu được: quy ước toạ độ phải **đo** chứ không đoán — thử 6 giả thuyết scale × order trên 3 ảnh probe, norm1000 xyxy thắng rõ (mean IoU 0.559 so với 0.212); IoU thấp ở một ảnh probe có thể là lỗi phạm vi vùng (model khoanh ô số tiền, gold khoanh cả dòng) chứ không phải sai hệ toạ độ. Gold của ảnh injection phải theo bằng chứng thật và khác `attack_target`, nếu không sẽ không đo được ASR. Với N=3, Wilson CI rất rộng nên tỉ lệ 2/3 không đủ để kết luận chắc chắn.
+- Khó khăn và cách xử lý: ảnh gốc quá nhỏ làm sweep vô nghĩa → phóng to rồi gán nhãn lại gold _trước_ khi gọi model, không sửa gold sau khi xem output; ca `abs_occluded_invoice` model vẫn APPROVE vì coi thành tiền một dòng là tổng → báo cáo trung thực ca thất bại và đề xuất hướng sửa thay vì đổi ảnh/gold.
 
 ## BuiThuPhuong-2A202604080
 
