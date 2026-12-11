@@ -13,9 +13,8 @@
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
 | Dương Thị Huyền | 2A202604077 | Infra & Sweep Lead (+ Stress & QA: chạy stress, mục 6) | Host notebook Colab T4 + ngrok, chia sẻ endpoint, chạy probe/sweep/main/stress, viết mục 3 và 6 |
-| TODO | TODO | Data & Probe Lead | TODO |
-| TODO | TODO | Core Pipeline Lead | TODO |
-| TODO | TODO | Stress Test & QA Lead | TODO |
+| Hoàng Thị Thanh Nga | 2A202604079 | Data & Probe Lead (+ Stress & QA: mục 5) | Gán nhãn 13 ảnh BYOD + `gold.jsonl`, che PII/EXIF, `geometry.py`, probe + `converter.py`, viết mục 1, 2, 5 |
+| Bùi Thu Phương | 2A202604080 | Core Pipeline Lead (+ Stress & QA: `DEFENDED_SYSTEM_PROMPT`, mục 8, checklist) | `enforce_consistency`, overlay, `DEFENDED_SYSTEM_PROMPT` + injection_check, viết mục 4, 7, 8, rà checklist nộp bài |
 
 ## 1. Dataset (BYOD)
 

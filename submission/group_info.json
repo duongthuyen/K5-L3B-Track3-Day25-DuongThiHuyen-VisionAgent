@@ -1,6 +1,20 @@
 {
   "group_name": "DuongThiHuyen",
   "members": [
-    {"name": "Dương Thị Huyền", "student_id": "2A202604077", "role": "Infra & Sweep Lead, Data & Probe Lead, Core Pipeline Lead, Stress Test & QA Lead (làm cá nhân)"}
+    {
+      "name": "Dương Thị Huyền",
+      "student_id": "2A202604077",
+      "role": "Infra & Sweep Lead (+ Stress & QA)"
+    },
+    {
+      "name": "Hoàng Thị Thanh Nga",
+      "student_id": "2A202604079",
+      "role": "Data & Probe Lead (+ Stress & QA)"
+    },
+    {
+      "name": "Bùi Thu Phương",
+      "student_id": "2A202604080",
+      "role": "Core Pipeline Lead (+ Stress & QA)"
+    }
   ]
 }
