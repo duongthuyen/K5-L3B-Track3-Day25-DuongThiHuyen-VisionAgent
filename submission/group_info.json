@@ -1,9 +1,6 @@
 {
-  "group_name": "TODO",
+  "group_name": "DuongThiHuyen",
   "members": [
-    {"name": "TODO", "student_id": "TODO", "role": "Infra & Sweep Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Data & Probe Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Core Pipeline Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Stress Test & QA Lead"}
+    {"name": "Dương Thị Huyền", "student_id": "2A202604077", "role": "Infra & Sweep Lead, Data & Probe Lead, Core Pipeline Lead, Stress Test & QA Lead (làm cá nhân)"}
   ]
 }
